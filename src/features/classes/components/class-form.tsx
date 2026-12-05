@@ -235,7 +235,10 @@ export function ClassForm({ value, scope, onClose }: ClassFormProps) {
           <label className="grid gap-2 text-sm font-medium">
             Início
             <Input
-              type="time"
+              type="text"
+              inputMode="numeric"
+              placeholder="HH:mm"
+              maxLength={5}
               aria-invalid={Boolean(errors.startTime)}
               {...register('startTime')}
             />
@@ -249,7 +252,10 @@ export function ClassForm({ value, scope, onClose }: ClassFormProps) {
           <label className="grid gap-2 text-sm font-medium">
             Fim
             <Input
-              type="time"
+              type="text"
+              inputMode="numeric"
+              placeholder="HH:mm"
+              maxLength={5}
               aria-invalid={Boolean(errors.endTime)}
               {...register('endTime')}
             />

@@ -99,11 +99,23 @@ function ParticipationForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1 text-xs font-medium">
           Entrada
-          <Input type="time" {...register('startTime')} />
+          <Input
+            type="text"
+            inputMode="numeric"
+            placeholder="HH:mm"
+            maxLength={5}
+            {...register('startTime')}
+          />
         </label>
         <label className="grid gap-1 text-xs font-medium">
           Saída
-          <Input type="time" {...register('endTime')} />
+          <Input
+            type="text"
+            inputMode="numeric"
+            placeholder="HH:mm"
+            maxLength={5}
+            {...register('endTime')}
+          />
           {errors.endTime && (
             <span className="text-destructive">{errors.endTime.message}</span>
           )}
