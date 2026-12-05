@@ -397,7 +397,10 @@ export function ScheduleForm({
           </label>
           <Input
             id="schedule-start-time"
-            type="time"
+            type="text"
+            inputMode="numeric"
+            placeholder="HH:mm"
+            maxLength={5}
             aria-invalid={!!errors.startsAt}
             {...register('startsAt')}
           />
@@ -413,7 +416,10 @@ export function ScheduleForm({
           </label>
           <Input
             id="schedule-end-time"
-            type="time"
+            type="text"
+            inputMode="numeric"
+            placeholder="HH:mm"
+            maxLength={5}
             aria-invalid={!!errors.endsAt}
             {...register('endsAt')}
           />

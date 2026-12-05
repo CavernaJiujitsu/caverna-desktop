@@ -88,6 +88,35 @@ describe('ScheduleForm', () => {
     })
   })
 
+  it('accepts 21:00 in 24-hour format and rejects invalid hours', async () => {
+    render(<ScheduleForm schedule={schedule} onDone={vi.fn()} />)
+    const start = screen.getByLabelText('Início')
+    const end = screen.getByLabelText('Término')
+    await userEvent.clear(start)
+    await userEvent.type(start, '21:00')
+    await userEvent.clear(end)
+    await userEvent.type(end, '22:00')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Salvar horário' }),
+    )
+    await waitFor(() =>
+      expect(mutationMocks.update).toHaveBeenCalledWith({
+        id: schedule.id,
+        input: expect.objectContaining({ startsAt: '21:00', endsAt: '22:00' }),
+      }),
+    )
+    mutationMocks.update.mockClear()
+    await userEvent.clear(start)
+    await userEvent.type(start, '25:00')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Salvar horário' }),
+    )
+    expect(
+      await screen.findByText('Use o formato HH:mm (24 horas).'),
+    ).toBeInTheDocument()
+    expect(mutationMocks.update).not.toHaveBeenCalled()
+  })
+
   it('updates the whole series when scope "all" is selected', async () => {
     render(
       <ScheduleForm schedule={schedule} onDone={vi.fn()} onCancel={vi.fn()} />,
